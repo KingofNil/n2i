@@ -10,29 +10,29 @@
    À MODIFIER ICI (puis enregistrer : les écrans se rechargent seuls)
    ========================================================= */
 const DEBUT = "2026-12-03T16:39:00";   // coucher du soleil, lancement
-const RENDU = "2026-12-03T21:30:00";   // limite de dépôt des projets
+const RENDU = "2026-12-04T08:01:00";   // fin du dépôt des rendus (lever du soleil à Mulhouse)
 
 // Jalons officiels / imposés, affichés sur la frise. h vide = caché.
 const JALONS = [
   { h:"16:39", nom:"Début de la Nuit" },
-  { h:"19:00", nom:"Fin inscription défis" },
-  { h:"21:30", nom:"Dépôt des projets" },
+  { h:"21:30", nom:"Fin inscription défis" },
+  { h:"08:01", nom:"Fin dépôt des rendus" },
 ];
 
 // Étapes : heure de FIN de chaque étape. Elles s'enchaînent.
 const ETAPES = [
-  { fin:"19:00", nom:"Cadrage",     det:"Sujet, idée, défis choisis avant 19:00" },
-  { fin:"19:20", nom:"Conception",  det:"Maquette, archi, répartition des tâches" },
-  { fin:"20:20", nom:"Dev",         det:"Le cœur du projet" },
-  { fin:"20:50", nom:"Défis",       det:"Intégrer chaque défi" },
-  { fin:"21:10", nom:"Tests + en ligne", det:"Corriger, déployer, vérifier" },
-  { fin:"21:25", nom:"Dépôt",       det:"Déposer le projet et les rendus des défis" },
-  { fin:"21:30", nom:"Marge",       det:"On ne touche plus à rien" },
+  { fin:"21:30", nom:"Cadrage",     det:"Sujet, idée, choix des défis" },
+  { fin:"22:30", nom:"Conception",  det:"Maquette, BDD, archi, tâches" },
+  { fin:"01:00", nom:"Dev",         det:"Le cœur du projet" },
+  { fin:"04:00", nom:"Défis",       det:"Intégrer chaque défi" },
+  { fin:"05:30", nom:"Tests",       det:"On casse, on répare" },
+  { fin:"06:30", nom:"Mise en ligne", det:"Déploiement + vérif" },
+  { fin:"07:30", nom:"Rendus",      det:"Formulaires, README, licence" },
+  { fin:"08:01", nom:"Marge",       det:"On ne touche plus à rien" },
 ];
 
 // Défis choisis. etat : "afaire" | "encours" | "fini"
 const DEFIS = [
-  { nom:"Défi de la Nuit 2026",   part:"National · obligatoire", qui:"", etat:"afaire" },
   { nom:"curl-moi ça",            part:"Othila Academy",         qui:"", etat:"afaire" },
   { nom:"GreenSkill",             part:"Salvia Développement",   qui:"", etat:"afaire" },
   { nom:"IA qu'à demander",       part:"Cyberg",                 qui:"", etat:"afaire" },
@@ -150,7 +150,7 @@ const RECHARGE_MIN = 2;
   </header>
 
   <div class="chrono">
-    <div class="titre">Dépôt des projets · jeudi 21:30</div>
+    <div class="titre">Fin du dépôt des rendus · vendredi 08:01</div>
     <div class="temps" id="temps">--<span class="sep">:</span>--<span class="sec"><span class="sep">:</span>--</span></div>
     <div class="sous" id="sous">avant le rendu final</div>
     <div class="jal" id="jal"></div>
@@ -159,7 +159,7 @@ const RECHARGE_MIN = 2;
   <div class="frise">
     <div class="rail" id="rail"></div>
     <div class="curseur" id="curseur"><img src="data:image/png;base64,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" alt=""></div>
-    <div class="bornes"><span>🌙 16:39 coucher du soleil</span><span id="pct"></span><span>21:30 dépôt des projets 🏁</span></div>
+    <div class="bornes"><span>🌙 16:39 coucher du soleil</span><span id="pct"></span><span>08:01 fin du dépôt des rendus ☀️</span></div>
   </div>
 
   <div class="bas">
@@ -193,7 +193,7 @@ const L={afaire:"À FAIRE",encours:"EN COURS",fini:"FINI ✓"};
 document.getElementById("eq-nom").textContent=`Équipe ${EQUIPE.nom} · ${EQUIPE.site}`;
 document.getElementById("membres").innerHTML=EQUIPE.membres.map(m=>`<span class="${m===EQUIPE.leader?"lead":""}">${m===EQUIPE.leader?"★ ":""}${m}</span>`).join("");
 document.getElementById("defis").innerHTML= DEFIS.length===0
-  ? `<div class="vide">Aucun défi inscrit pour l'instant · inscription par <b>${EQUIPE.leader}</b> avant <b>19:00</b></div>` : DEFIS.map(d=>
+  ? `<div class="vide">Aucun défi inscrit pour l'instant · inscription par <b>${EQUIPE.leader}</b> avant <b>21:30</b></div>` : DEFIS.map(d=>
   `<div class="defi ${d.etat}"><b>${d.nom}</b><span>${d.part}${d.qui?" · 👤 "+d.qui:""}</span><div class="e">${L[d.etat]||""}</div></div>`).join("");
 
 function tick(){
